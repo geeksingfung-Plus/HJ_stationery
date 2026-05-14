@@ -89,7 +89,7 @@ img {
 }
 
 .cover-image {
-  background-image: url("assets/products/书签.png");
+  background-image: url("assets/products/hero-designed.jpg");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -99,8 +99,8 @@ img {
 
 .cover-shade {
   background:
-    linear-gradient(90deg, rgba(4, 28, 31, 0.82), rgba(4, 28, 31, 0.38) 55%, rgba(4, 28, 31, 0.12)),
-    linear-gradient(0deg, rgba(4, 28, 31, 0.42), transparent 44%);
+    linear-gradient(90deg, rgba(4, 28, 31, 0.64), rgba(4, 28, 31, 0.2) 58%, rgba(4, 28, 31, 0.05)),
+    linear-gradient(0deg, rgba(4, 28, 31, 0.26), transparent 48%);
 }
 
 .cover-content {
@@ -196,6 +196,25 @@ li {
   padding-left: clamp(20px, 3vw, 34px);
 }
 
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.goal-grid article {
+  min-height: 260px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(22px, 2.8vw, 34px);
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 18px 48px rgba(21, 37, 41, 0.1);
+}
+
+.goal-grid p {
+  margin: 0;
+}
+
 ul {
   margin: 18px 0 0;
   padding-left: 22px;
@@ -203,7 +222,7 @@ ul {
 
 .product-overview {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -265,7 +284,7 @@ ul {
 .visual-frame {
   border-radius: 10px;
   overflow: hidden;
-  background: transparent;
+  background: rgba(255, 253, 248, 0.82);
   box-shadow: var(--shadow);
   cursor: zoom-in;
 }
@@ -277,13 +296,38 @@ ul {
 .visual-image {
   width: 100%;
   max-width: 100%;
-  height: min(68vh, 720px);
+  height: min(62vh, 680px);
   margin: 0 auto;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
   -webkit-touch-callout: none;
   user-select: none;
+}
+
+.gallery-strip {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  padding: 10px;
+  background: rgba(255, 253, 248, 0.92);
+}
+
+.gallery-thumb {
+  width: 56px;
+  height: 44px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-color: #fff;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  cursor: pointer;
+}
+
+.gallery-thumb.active {
+  border-color: var(--teal);
 }
 
 .product-copy {
@@ -336,6 +380,26 @@ ul {
   color: var(--teal-dark);
   font-size: clamp(18px, 1.8vw, 23px);
   font-weight: 800;
+}
+
+.product-sections {
+  display: grid;
+  gap: 18px;
+}
+
+.product-sections section {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.product-sections h3 {
+  margin-bottom: 8px;
+  color: var(--teal-dark);
+  font-size: clamp(18px, 1.7vw, 23px);
+}
+
+.product-sections p {
+  margin: 0;
 }
 
 .highlights {
@@ -443,6 +507,58 @@ ul {
   cursor: pointer;
 }
 
+.lightbox .lightbox-nav {
+  position: fixed;
+  top: 50%;
+  right: auto;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 42px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.lightbox .lightbox-nav.is-visible {
+  display: flex;
+}
+
+.lightbox .lightbox-prev {
+  left: clamp(18px, 3vw, 44px);
+  right: auto;
+}
+
+.lightbox .lightbox-next {
+  left: auto;
+  right: clamp(18px, 3vw, 44px);
+}
+
+.lightbox-count {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  display: none;
+  min-width: 72px;
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.lightbox-count.is-visible {
+  display: block;
+}
+
 .controls {
   position: fixed;
   right: 22px;
@@ -508,7 +624,8 @@ ul {
   }
 
   .product-layout,
-  .two-col {
+  .two-col,
+  .goal-grid {
     grid-template-columns: 1fr;
   }
 
@@ -517,7 +634,7 @@ ul {
   }
 
   .visual-image {
-    height: 46vh;
+    height: 43vh;
   }
 }
 
@@ -583,5 +700,25 @@ ul {
     left: 50%;
     right: auto;
     transform: translateX(-50%);
+  }
+
+  .lightbox {
+    padding: 18px;
+  }
+
+  .lightbox .lightbox-nav {
+    width: 42px;
+    height: 42px;
+    font-size: 34px;
+  }
+
+  .lightbox .lightbox-prev {
+    left: 12px;
+    right: auto;
+  }
+
+  .lightbox .lightbox-next {
+    left: auto;
+    right: 12px;
   }
 }
